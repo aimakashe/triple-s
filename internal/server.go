@@ -1,14 +1,17 @@
 package internal
 
 import (
-	"fmt"
 	"net/http"
 )
 
-func StartServer() {
+func InitServer(dataDir string) http.Handler {
 	mux := http.NewServeMux()
-	registerRoutes(mux)
 
-	fmt.Println("Сервер запущен на порту 8080")
-	http.ListenAndServe(":8080", mux)
+	// Пример: заглушка
+	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		w.Write([]byte("Triple-S storage server is running"))
+	})
+
+	// Добавим маршруты позже
+	return mux
 }
