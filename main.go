@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"os"
 
-	"triple-s/internal" // если `InitServer` внутри internal/server.go с package internal
+	"triple-s/internal"
 )
 
 func main() {
@@ -21,7 +21,6 @@ func main() {
 	}
 
 	server := internal.InitServer(dataDir)
-
 	log.Printf("Listening on port %s...", port)
 	log.Fatal(http.ListenAndServe(":"+port, server))
 }
