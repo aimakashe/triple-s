@@ -1,2 +1,0 @@
-id,bucket_name,object_name,file_path,created_at
-11111111-1111-1111-1111-111111111111,test_bucket,test.txt,data/test_bucket/test.txt,2025-07-01T15:00:00Z

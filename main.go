@@ -1,26 +1,25 @@
 package main
 
 import (
+	"fmt"
 	"log"
 	"net/http"
-	"os"
-
-	"triple-s/internal"
+	r "triple-s/source/router"
+	s "triple-s/source/structure"
+	t "triple-s/source/tools"
 )
 
+const RootBaseDir = "base"
+
 func main() {
-	if len(os.Args) < 3 {
-		log.Fatal("Usage: triple-s <port> <data_dir>")
-	}
-	port := os.Args[1]
-	dataDir := os.Args[2]
+	*s.DirFlag = RootBaseDir + "/" + *s.DirFlag
+	fmt.Println("Creating server on port", *s.PortFlag)
+	fmt.Println("http://localhost:" + *s.PortFlag)
 
-	err := os.MkdirAll(dataDir, 0755)
-	if err != nil {
-		log.Fatalf("Failed to create data dir: %v", err)
+	if err := t.InitSSS(*s.DirFlag); err != nil {
+		log.Fatalf("Failed to initialize storage: %v", err)
 	}
 
-	server := internal.InitServer(dataDir)
-	log.Printf("Listening on port %s...", port)
-	log.Fatal(http.ListenAndServe(":"+port, server))
+	mux := r.Router()
+	log.Fatal(http.ListenAndServe(":"+*s.PortFlag, mux))
 }
