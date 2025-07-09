@@ -1,8 +1,8 @@
-# triple-s
+**triple-s**
 
 `triple-s` is a minimal local object storage service inspired by Amazon S3. It offers basic RESTful operations over a filesystem using Go.
 
-## Project Structure
+### Project Structure
 
 ```plaintext
 triple-s/
@@ -52,7 +52,7 @@ source/methodhandler/ (optional or combined in future)
 If you choose to split logic per HTTP method, this folder can host files like get.go, put.go, delete.go.
 
 
-##🚀 HHOW TO RUN
+**🚀 HHOW TO RUN**
 Start the server:
 go run main.go --port 8080 --dir data
 
@@ -60,7 +60,7 @@ Server will run at: http://localhost:8080/
 All buckets and objects will be saved inside base/data/.
 
 
-## POSTMAN COMMANDS
+**POSTMAN COMMANDS**
 
 1. Create a bucket
 Method: PUT
@@ -88,7 +88,7 @@ URL: localhost:8080/bucketname/objectname
 Example: localhost:8080/photos/image.png
 
 
-## CLI Flags
+**CLI Flags**
 
 | Flag     | Description                          | Example      |
 | -------- | ------------------------------------ | ------------ |
@@ -96,7 +96,7 @@ Example: localhost:8080/photos/image.png
 | `--help` | Show help screen                     | `--help`     |
 
 
-## 📌 Notes
+**📌 Notes**
 All paths must be relative. Absolute paths or parent directory traversal (e.g. ..) are not allowed.
 
 All bucket and object metadata is saved to metadata.csv.
